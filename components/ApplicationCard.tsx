@@ -1,6 +1,8 @@
+import Link from "next/link";
 import StatusBadge from "./StatusBadge";
 
 type ApplicationCardProps = {
+  id: string;
   companyName: string;
   positionTitle: string;
   applicationDate: string;
@@ -8,6 +10,7 @@ type ApplicationCardProps = {
 };
 
 export default function ApplicationCard({
+  id,
   companyName,
   positionTitle,
   applicationDate,
@@ -31,6 +34,12 @@ export default function ApplicationCard({
           {applicationDate}
         </p>
       </div>
+      <Link
+        href={`/applications/${id}/edit`}
+        className="mt-4 inline-block rounded-lg border border-violet-500 px-4 py-2 text-sm font-medium text-violet-100 transition-colors hover:bg-violet-950"
+      >
+        Modifier
+      </Link>
     </article>
   );
 }

@@ -34,6 +34,7 @@ export default async function ApplicationsPage() {
           {applications.map((application) => (
             <ApplicationCard
               key={application._id.toString()}
+              id={application._id.toString()}
               companyName={application.companyName}
               positionTitle={application.positionTitle}
               applicationDate={application.applicationDate}
