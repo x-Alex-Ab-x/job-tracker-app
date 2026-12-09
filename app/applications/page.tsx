@@ -1,7 +1,17 @@
 import ApplicationCard from "@/components/ApplicationCard";
-import { applications } from "@/data/applications";
+import clientPromise from "@/lib/mongodb";
+import type { Application } from "@/types/application";
 
-export default function ApplicationsPage() {
+export default async function ApplicationsPage() {
+  const client = await clientPromise;
+
+  const applications = await client
+    .db("job_tracker")
+    .collection<Omit<Application, "id">>("applications")
+    .find({})
+    .sort({ applicationDate: -1 })
+    .toArray();
+
   return (
     <main className="min-h-screen bg-zinc-950 px-6 py-12 text-white">
       <section className="mx-auto max-w-5xl">
@@ -23,7 +33,7 @@ export default function ApplicationsPage() {
         <div className="grid gap-4">
           {applications.map((application) => (
             <ApplicationCard
-              key={application.id}
+              key={application._id.toString()}
               companyName={application.companyName}
               positionTitle={application.positionTitle}
               applicationDate={application.applicationDate}
